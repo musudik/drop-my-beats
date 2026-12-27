@@ -53,6 +53,13 @@ Open **http://localhost:3000** and click **Host an event**. The console prints t
 * **Controls**: pause or open requests, a per-person limit on waiting requests, an explicit-content filter, announcements shown to everyone, and end or re-open the event.
 * Guests can add the app to their home screen, since it ships a web app manifest.
 
+## Using requests in DJ Console
+
+DJ Console (github.com/musudik/DJ-Console) can show this event's live queue as a **Requests** crate: Settings → DropMyBeats,
+enter this server's address and the event code, plus the admin key or manager PIN if the console should mark songs as playing.
+The `/api/events/...` routes send CORS headers so the console can call them from its own domain. Auth is the `x-dmb-key`
+header, never cookies.
+
 ## Deploy to Vercel
 
 The app runs on Vercel with two differences from running it locally:
