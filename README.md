@@ -77,6 +77,7 @@ Steps:
 4. In the project, open **Storage → Create Database → Upstash for Redis** (Marketplace), pick the free plan and a region near your guests (e.g. Mumbai `ap-south-1`), then **Connect** it to the project for all environments. This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
 5. Go to **Deployments → ⋯ → Redeploy** so the new variables are picked up.
 6. Optional: add your domain under **Settings → Domains**. QR codes use whatever address the DJ console is opened on. Set `PUBLIC_URL=https://your-domain` in **Settings → Environment Variables** to always use one fixed address.
+7. Optional: to let guests find songs that are only on YouTube, add `YOUTUBE_API_KEY` (a YouTube Data API v3 key from console.cloud.google.com) under **Settings → Environment Variables** and redeploy. When running locally next to DJ Console's backend, `YT_SEARCH_URL=http://127.0.0.1:8080/api` does the same without a key.
 
 Check it works: open `https://your-app.vercel.app/api/config`. It should show `{"realtime":"poll","storage":"redis"}`.
 
